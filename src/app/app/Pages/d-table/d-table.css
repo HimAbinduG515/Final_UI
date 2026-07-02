@@ -1,0 +1,479 @@
+.mat-drawer-container {
+  background: #f8fafc;
+}
+
+
+
+.hidden {
+  display: none !important;
+}
+
+
+::ng-deep .custom-date-picker .mat-mdc-text-field-wrapper {
+  height: 38px !important;
+  background: #ffffff !important;
+  border: 1px solid #dbe3ef !important;
+  border-radius: 12px !important;
+  padding: 0 12px !important;
+  box-shadow: none !important;
+}
+
+/* REMOVE MATERIAL BACKGROUND */
+::ng-deep .custom-date-picker .mdc-text-field {
+  background: transparent !important;
+}
+
+/* REMOVE LINE RIPPLE */
+::ng-deep .custom-date-picker .mdc-line-ripple {
+  display: none !important;
+}
+
+/* REMOVE OUTLINE COMPLETELY */
+::ng-deep .custom-date-picker .mdc-notched-outline {
+  display: none !important;
+}
+
+/* INPUT ALIGNMENT */
+::ng-deep .custom-date-picker .mat-mdc-form-field-flex {
+  align-items: center !important;
+  height: 38px !important;
+}
+
+/* INPUT AREA */
+::ng-deep .custom-date-picker .mat-mdc-form-field-infix {
+  min-height: 38px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* REMOVE EXTRA SPACE */
+::ng-deep .custom-date-picker .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* INPUT TEXT */
+::ng-deep .custom-date-picker input {
+  font-size: 14px !important;
+  color: #0f172a !important;
+  font-weight: 500;
+}
+
+/* PLACEHOLDER */
+::ng-deep .custom-date-picker input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* ICON */
+::ng-deep .custom-date-picker .mat-datepicker-toggle {
+  color: #3b82f6 !important;
+}
+
+/* CALENDAR ICON */
+::ng-deep .custom-date-picker .mat-datepicker-toggle {
+  color: #3b82f6 !important;
+}
+
+/* POPUP */
+::ng-deep .mat-datepicker-content {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+  overflow: hidden;
+}
+
+/* CALENDAR */
+::ng-deep .mat-calendar {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* HEADER */
+::ng-deep .mat-calendar-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* MONTH/YEAR */
+::ng-deep .mat-calendar-period-button {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+/* NAV BUTTONS */
+::ng-deep .mat-calendar-previous-button,
+::ng-deep .mat-calendar-next-button {
+  color: #3b82f6 !important;
+}
+
+/* SELECTED DATE */
+/* ::ng-deep .mat-calendar-body-selected {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+} */
+
+/* RANGE BG */
+::ng-deep .mat-calendar-body-in-range::before {
+  background: #dbeafe !important;
+}
+
+/* HOVER */
+::ng-deep .mat-calendar-body-cell:hover .mat-calendar-body-cell-content {
+  background: #dbeafe !important;
+  border-radius: 50%;
+}
+
+.status-pill.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.error {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+
+.dot-success {
+  background-color: #16a34a;
+}
+
+.dot-error {
+  background-color: #dc2626;
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-card input[type="text"],
+.detail-card input[type="file"] {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  outline: none;
+  background: #ffffff;
+}
+
+.detail-card input[type="text"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.drawer-form label,
+.drawer-details label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.drawer-form input[type="text"],
+.drawer-form input[type="email"],
+.drawer-form input[type="date"],
+.drawer-form input[type="time"],
+.drawer-form input[type="file"] {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #ffffff;
+  outline: none;
+}
+
+.drawer-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+.drawer-form input[type="file"] {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.drawer-details p {
+  color: #0f172a;
+  font-size: 14px;
+}
+
+
+mat-sidenav {
+  width: 420px;
+  padding: 28px;
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -10px 0 30px rgba(15, 23, 42, 0.12);
+}
+
+mat-sidenav h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+mat-sidenav label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+mat-sidenav input[type="text"],
+mat-sidenav input[type="file"] {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+mat-sidenav input[type="text"]:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+mat-sidenav input[type="file"]:focus {
+  background: #f8fafc;
+  cursor: pointer;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+mat-sidenav input[type="file"] {
+  background: #f8fafc;
+  cursor: pointer;
+
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.upload-btn {
+  background: #2563eb !important;
+  color: white !important;
+  padding-bottom: 3px !important;
+}
+
+.cancel-btn {
+  border-color: #cbd5e1 !important;
+}
+
+/* MAIN CONTAINER */
+.mat-drawer-container {
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+
+/* CUSTOM BACKDROP */
+.batch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  transition: opacity 200ms ease;
+  pointer-events: auto;
+}
+
+/* FIXED RIGHT PANEL */
+mat-sidenav {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+
+  width: 420px !important;
+  max-width: 100% !important;
+  height: 100vh !important;
+
+  z-index: 1001 !important;
+
+  padding: 28px;
+  background: #ffffff !important;
+
+  border-left: 1px solid #e2e8f0 !important;
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.14) !important;
+
+  overflow-y: auto;
+}
+
+/* REMOVE MATERIAL DEFAULT BACKDROP */
+
+
+/* TITLE */
+mat-sidenav h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+/* LABELS */
+mat-sidenav label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+/* INPUTS */
+mat-sidenav input[type="text"],
+mat-sidenav input[type="email"],
+mat-sidenav input[type="date"],
+mat-sidenav input[type="time"],
+mat-sidenav input[type="file"] {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: white;
+  outline: none;
+}
+
+/* INPUT FOCUS */
+mat-sidenav input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+/* FILE INPUT */
+mat-sidenav input[type="file"] {
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+/* BUTTON AREA */
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* PRIMARY BUTTON */
+.upload-btn {
+  background: #2563eb !important;
+  color: white !important;
+}
+
+/* CANCEL BUTTON */
+.cancel-btn {
+  border-color: #cbd5e1 !important;
+  padding-bottom: 3px !important;
+
+}
+
+/* TIME PICKER ABOVE EVERYTHING */
+::ng-deep .cdk-overlay-container {
+  z-index: 999999 !important;
+}
+
+::ng-deep .cdk-overlay-pane {
+  z-index: 999999 !important;
+}
+
+::ng-deep .ngx-material-timepicker-overlay {
+  z-index: 999999 !important;
+}
+
+::ng-deep .timepicker-overlay {
+  z-index: 999999 !important;
+}
+
+::ng-deep .timepicker-backdrop-overlay {
+  z-index: 999998 !important;
+}
+
+::ng-deep .mat-mdc-tooltip {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.filters-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  mat-sidenav {
+    width: 100% !important;
+  }
+
+  .tab-wrap {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  mat-sidenav {
+    width: 100%;
+  }
+
+  .tab-wrap {
+    padding: 16px;
+  }
+}
+
+/* Hide Angular CDK overlay backdrop (use custom backdrop instead) */
+.cdk-overlay-backdrop {
+  display: none !important;
+}
+
+/* .access-header {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+} */
+.w-40::after {
+    content: "▽";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.25s ease;
+    font-size: 10px;
+    color: #6b7280;
+    pointer-events: none;
+}

@@ -1,0 +1,550 @@
+<mat-sidenav-container class="min-h-screen">
+  <mat-sidenav-content>
+    <div class="tab-wrap">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h1 class="text-3xl font-bold">Documents</h1>
+          <span class="text-sm text-gray-500">Manage your documents and access records</span>
+        </div>
+        <div class="flex gap-3">
+          <!-- <div class="flex justify-end mb-4">
+            <z-button (click)="showFilters = !showFilters"
+              class="bg-blue-200 text-blue-600 hover:bg-blue-100 cursor-pointer shadow-sm shadow-blue-300/50">
+              <ng-icon name="lucideListFilter" class="w-4 h-4 text-blue-500 mr-1"></ng-icon>
+              {{ showFilters ? 'Hide Filters' : 'Filter View' }}
+            </z-button>
+          </div> -->
+
+          <button z-button class="bg-blue-500 text-white p-2 pb-2.5 hover:bg-blue-600 mb-4 cursor-pointer"
+            (click)="openUploadSidenav()">
+            Upload Document
+          </button>
+        </div>
+      </div>
+
+
+      <!-- @if (showFilters) { -->
+      <div class="filters-card flex gap-4 mb-4 items-end justify-between">
+        <div class="flex gap-5">
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-slate-600">Public Status</label>
+            <z-select [(zValue)]="filters.isPublic" zPlaceholder="Select Status" class="w-40 bg-gray-100 ">
+              <z-select-item zValue="true">Public</z-select-item>
+              <z-select-item zValue="false">Private</z-select-item>
+            </z-select>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <label class="text-sm font-medium text-slate-600">Active Status</label>
+            <z-select [(zValue)]="filters.isActive" zPlaceholder="Select Status" class="w-40 bg-gray-100 ">
+              <z-select-item zValue="true">Active</z-select-item>
+              <z-select-item zValue="false">Inactive</z-select-item>
+            </z-select>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <button z-button class="h-9 pb-0.5 bg-blue-500 text-white hover:bg-blue-600 cursor-pointer"
+            (click)="applyFilters()">
+            Apply
+          </button>
+
+          <button z-button zType="outline" class="h-10 cursor-pointer" (click)="clearFilters()">
+            Clear
+          </button>
+        </div>
+      </div>
+      <!-- } -->
+
+      @if (errorMessage) {
+      <z-alert zType="destructive" [zTitle]="'Error'" [zDescription]="errorMessage"></z-alert>
+      }
+      @if (!errorMessage) {
+      <app-dynamic-table [isLoading]="loading" [data]="documents" [clickableRows]="true" [columns]="documentColumns"
+        [serverSide]="true" [currentPageServer]="currentPage" [totalItemsServer]="totalRecords"
+        [totalPagesServer]="totalPages" [pageSize]="pageSize" [sortBy]="sortBy" [sortOrder]="sortOrder"
+        [sortableColumns]="sortableColumns" (sortChange)="onSortChange($event)" (pageChange)="onPageChange($event)"
+        (pageSizeChange)="onPageSizeChange($event)" (rowClick)="openDocumentDetails($event)">
+        <ng-template #cellTemplate let-value let-col="column" let-item="item">
+          @if (col === 'sl_no') {
+          {{ ((currentPage - 1) * pageSize) + documents.indexOf(item) + 1 }}
+          } @else if (col === 'is_public') {
+          <span class="status-pill" [ngClass]="value ? 'success' : 'error'">
+            <span class="status-dot" [ngClass]="value ? 'dot-success' : 'dot-error'"></span>
+            {{ value ? 'Public' : 'Private' }}
+          </span>
+          } @else if (col === 'is_active') {
+          <span class="status-pill" [ngClass]="value ? 'success' : 'error'">
+            <span class="status-dot" [ngClass]="value ? 'dot-success' : 'dot-error'"></span>
+            {{ value ? 'Yes' : 'No' }}
+          </span>
+          } @else if (col === 'is_sharable') {
+          <span class="status-pill" [ngClass]="value ? 'success' : 'error'">
+            <span class="status-dot" [ngClass]="value ? 'dot-success' : 'dot-error'"></span>
+            {{ value ? 'Yes' : 'No' }}
+          </span>
+          } @else if (col === 'expiry_at') {
+          {{ formatExpiryDate(item.expiry_at) }}
+          } @else if (col === 'actions') {
+          <div class="actions-cell flex gap-2" (click)="$event.stopPropagation()">
+
+            <button z-button class="cursor-pointer bg-blue-50 text-blue-500 hover:bg-blue-200"
+              (click)="openUpdateDocumentSidenav(item)">
+              <ng-icon name="lucidePen" class="w-4 h-4"></ng-icon>
+            </button>
+
+            <!-- <button z-button class="cursor-pointer bg-blue-50 text-blue-500 hover:bg-blue-200"
+              (click)="$event.stopPropagation(); openDocumentDetails(item)">
+              <ng-icon name="lucideInfo"></ng-icon>
+            </button> -->
+
+            <button z-button class="cursor-pointer bg-blue-50 text-blue-500 hover:bg-blue-200"
+              (click)="$event.stopPropagation(); openDocumentFile(item)">
+              <ng-icon name="lucideEye"></ng-icon>
+            </button>
+
+            <button z-button class="cursor-pointer bg-blue-50 text-blue-500 hover:bg-blue-200"
+              (click)="openShareSidenav(item)">
+              <ng-icon name="lucideShare2" class="w-4 h-4"></ng-icon>
+            </button>
+
+            <button z-button class="cursor-pointer bg-blue-50 text-blue-500 hover:bg-blue-200"
+              (click)="viewDocument(item)">
+              <ng-icon name="lucideHistory" class="w-4 h-4"></ng-icon>
+            </button>
+          </div>
+          } @else {
+          {{ value }}
+          }
+
+
+        </ng-template>
+
+      </app-dynamic-table>
+      }
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+@if (showUploadSidenav) {
+<app-drawer [opened]="showUploadSidenav" title="Upload Document" (closed)="closeUploadSidenav()">
+  <div class="drawer-form flex flex-col gap-4">
+    <div>
+      <label>Document Name</label>
+      <input type="text" [(ngModel)]="documentName" placeholder="Enter document name" />
+    </div>
+
+    <div>
+      <label>File</label>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <div
+        class="border-2 border-dashed rounded-xl p-6 bg-slate-50 border-slate-2 hover:border-blue-400 transition-all duration-200">
+        <input type="file" class="w-full text-sm text-slate-600" (change)="onFileSelected($event)" />
+
+        @if (selectedFile) {
+        <p class="mt-3 text-sm text-blue-600 font-medium">{{ selectedFile.name }}</p>
+        } @else {
+        <p class="mt-3 text-sm text-slate-400">Choose a document to upload</p>
+        }
+      </div>
+    </div>
+
+    <div>
+      <label>Document Expiry Date</label>
+      <mat-form-field appearance="fill" class="custom-date-picker" (click)="picker.open()">
+        <!-- <input matInput [matDatepicker]="documentExpiryPicker" placeholder="Choose expiry date"
+          [(ngModel)]="documentExpiryDate" name="documentExpiryDate" readonly /> -->
+          <input matInput [matDatepicker]="picker " placeholder="Choose expiry date" [(ngModel)]="documentExpiryDate"
+          name="expiryDate" readonly (click)="$event.stopPropagation(); picker.open()" />
+          
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <mat-checkbox [(ngModel)]="isPublic">Public Document</mat-checkbox>
+    <mat-checkbox [(ngModel)]="isActive">Active Document</mat-checkbox>
+
+    <div class="upload-actions">
+      <z-button button mat-stroked-button class="cancel-btn pb-0.5" (click)="closeUploadSidenav()">
+        Cancel
+      </z-button>
+
+      <z-button button mat-raised-button class="upload-btn pb-0.5" (click)="uploadDocument()">
+        Upload
+      </z-button>
+    </div>
+  </div>
+</app-drawer>
+}
+
+@if (showAccessSidenav) {
+<app-drawer [opened]="showAccessSidenav" title="Share Document" (closed)="closeAccessSidenav()">
+  <p class="text-sm text-slate-500 mb-6">{{ selectedDocument?.name }}</p>
+
+  <div class="drawer-form flex flex-col gap-4">
+    <div>
+      <label>Name</label>
+      <input type="text" [(ngModel)]="counterpartyName" placeholder="Enter name" />
+    </div>
+
+    <div>
+      <label>Email</label>
+      <input type="email" [(ngModel)]="counterpartyEmail" placeholder="Enter email" />
+    </div>
+
+    <div>
+      <label>Expiry Date</label>
+      <mat-form-field appearance="fill" class="custom-date-picker" (click)="picker.open()">
+        
+          <input matInput [matDatepicker]="picker " placeholder="Choose expiry date" [(ngModel)]="expiryDate"
+          name="expiryDate" readonly (click)="$event.stopPropagation(); picker.open()" />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label>Expiry Time</label>
+      <input [ngxTimepicker]="timePicker" readonly placeholder="Choose expiry time" [(ngModel)]="expiryTime"
+        class="border border-gray-200 rounded-md px-4 py-1.5" />
+      <ngx-material-timepicker #timePicker></ngx-material-timepicker>
+    </div>
+
+    <div class="upload-actions">
+      <z-button button mat-stroked-button class="cancel-btn" (click)="closeAccessSidenav()">
+        Cancel
+      </z-button>
+
+      <z-button button mat-raised-button class="upload-btn" (click)="shareDocument()">
+        Share
+      </z-button>
+    </div>
+  </div>
+</app-drawer>
+}
+
+@if (showUpdateDocumentSidenav) {
+<app-drawer [opened]="showUpdateDocumentSidenav" title="Update Document" (closed)="closeUpdateDocumentSidenav()">
+  <div class="drawer-form flex flex-col gap-4">
+    <div>
+      <label>Document Name</label>
+      <input type="text" [(ngModel)]="updateDocumentName" />
+    </div>
+
+    <mat-checkbox [(ngModel)]="updateIsPublic" name="updateIsPublic">
+      Public Document
+    </mat-checkbox>
+
+    <mat-checkbox [(ngModel)]="updateIsActive" name="updateIsActive">
+      Active Document
+    </mat-checkbox>
+
+    <mat-checkbox [(ngModel)]="updateIsSharable" name="updateIsSharable">
+      Sharable Document
+    </mat-checkbox>
+    <!-- 
+    <div>
+      <label>Expiry Date</label>
+      <input type="date" [(ngModel)]="updateExpiryDate" class="w-full border rounded p-2" />
+    </div> -->
+
+    <div>
+      <label>Expiry Date</label>
+      <mat-form-field appearance="fill" class="custom-date-picker" (click)="picker.open()">
+
+        <input matInput [matDatepicker]="picker" placeholder="Choose expiry date" [(ngModel)]="updateExpiryDate"
+          name="expiryDate" readonly (click)="$event.stopPropagation(); picker.open()" />
+
+        <mat-datepicker-toggle matIconSuffix [for]="picker">
+        </mat-datepicker-toggle>
+
+        <mat-datepicker #picker></mat-datepicker>
+
+      </mat-form-field>
+    </div>
+
+    <div>
+      <label>Expiry Time</label>
+
+      <input [ngxTimepicker]="updateTimePicker" readonly placeholder="Choose expiry time" [(ngModel)]="updateExpiryTime"
+        class="border border-gray-200 rounded-md px-4 py-1.5" />
+
+      <ngx-material-timepicker #updateTimePicker>
+      </ngx-material-timepicker>
+    </div>
+
+    <div class="upload-actions">
+      <z-button button class="cancel-btn" (click)="closeUpdateDocumentSidenav()">
+        Cancel
+      </z-button>
+
+      <z-button button mat-raised-button class="upload-btn" (click)="updateDocument()">
+        Update
+      </z-button>
+    </div>
+  </div>
+</app-drawer>
+}
+
+@if (showDocumentDetailsSidenav) {
+<app-drawer [opened]="showDocumentDetailsSidenav" title="Document Details" width="500px"
+  (closed)="closeDocumentDetailsSidenav()">
+  <div class="drawer-details flex flex-col gap-4">
+    <div>
+      <label>ID</label>
+      <p>{{ selectedDocumentDetails?.id || '-' }}</p>
+    </div>
+
+    <div>
+      <label>Name</label>
+      <p>{{ selectedDocumentDetails?.name || '-' }}</p>
+    </div>
+
+    <div>
+      <label>File Key</label>
+      <p class="break-all">{{ selectedDocumentDetails?.file_key || '-' }}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div>
+        <label>Public</label>
+        <span class="status-pill" [ngClass]="selectedDocumentDetails?.is_public ? 'success' : 'error'">
+          <span class="status-dot" [ngClass]="selectedDocumentDetails?.is_public ? 'dot-success' : 'dot-error'"></span>
+          {{ selectedDocumentDetails?.is_public ? 'Yes' : 'No' }}
+        </span>
+      </div>
+
+      <div>
+        <label>Active</label>
+        <span class="status-pill" [ngClass]="selectedDocumentDetails?.is_active ? 'success' : 'error'">
+          <span class="status-dot" [ngClass]="selectedDocumentDetails?.is_active ? 'dot-success' : 'dot-error'"></span>
+          {{ selectedDocumentDetails?.is_active ? 'Yes' : 'No' }}
+        </span>
+      </div>
+
+      <div>
+        <label>Sharable</label>
+        <span class="status-pill" [ngClass]="selectedDocumentDetails?.is_sharable ? 'success' : 'error'">
+          <span class="status-dot"
+            [ngClass]="selectedDocumentDetails?.is_sharable ? 'dot-success' : 'dot-error'"></span>
+          {{ selectedDocumentDetails?.is_sharable ? 'Yes' : 'No' }}
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <label>Expiry Date</label>
+      <p>{{ formatExpiryDate(selectedDocumentDetails?.expiry_date) }}</p>
+    </div>
+
+    <!-- <div>
+      <label>Created By</label>
+      <p>{{ selectedDocumentDetails?.created_by || '-' }}</p>
+    </div> -->
+
+    <div>
+      <label>Created At</label>
+      <p>{{ formatExpiryDate(selectedDocumentDetails?.created_at) }}</p>
+    </div>
+
+    <div>
+      <label>Updated At</label>
+      <p>{{ formatExpiryDate(selectedDocumentDetails?.updated_at) }}</p>
+    </div>
+  </div>
+</app-drawer>
+}
+
+@if (showHistorySidenav) {
+<app-drawer [opened]="showHistorySidenav" title="Access History" width="500px" (closed)="closeHistorySidenav()">
+
+  <div class="hidden">
+    <div>
+      <div class="access-header">
+        <button class="text-2xl text-slate-400 hover:text-red-500" (click)="closeHistorySidenav()">
+          ×
+        </button>
+
+        <h2 class="text-xl font-semibold">
+          Access History
+        </h2>
+      </div>
+      <p class="text-sm text-slate-500">
+        {{ viewFileName }}
+      </p>
+    </div>
+
+  </div>
+
+  <p class="text-sm text-slate-500 mb-6">
+    {{ viewFileName }}
+  </p>
+
+  @if (shareHistoryLoading){
+
+  <p>loading...</p>
+  } @else {
+
+  @if (viewAccessRecords.length > 0) {
+
+  <div class="flex flex-col gap-4">
+
+    @for (record of viewAccessRecords; track record.id) {
+
+    <div class="border rounded-xl p-4 shadow-sm bg-white">
+
+      <div class="flex justify-between items-start mb-3">
+
+        <div>
+          <h3 class="font-semibold text-slate-800">
+            {{ record.counterparty_name }}
+          </h3>
+
+          <p class="text-sm text-slate-500">
+            {{ record.counterparty_email }}
+          </p>
+        </div>
+
+        <span class="px-3 py-1 rounded-full text-xs font-medium" [ngClass]="record.access_status === 'No Access'
+                ? 'bg-red-100 text-red-600'
+                : 'bg-green-100 text-green-600'">
+
+          {{ record.access_status }}
+
+        </span>
+
+      </div>
+
+      <div class="grid grid-cols-1 gap-2 text-sm">
+
+        <div>
+          <span class="font-medium">Type:</span>
+          {{ record.type }}
+        </div>
+
+        <div>
+          <span class="font-medium">Expires:</span>
+          {{ formatExpiryDate(record.expires_at) }}
+        </div>
+
+        <div>
+          <span class="font-medium">Created:</span>
+          {{ formatExpiryDate(record.created_at) }}
+        </div>
+
+      </div>
+
+      <div class="mt-4">
+
+        <button z-button [disabled]="record.access_status === 'No Access'"
+          [class.bg-gray-400]="record.access_status === 'No Access'"
+          [class.cursor-not-allowed]="record.access_status === 'No Access'"
+          [class.bg-red-500]="record.access_status !== 'No Access'"
+          [class.hover:bg-red-600]="record.access_status !== 'No Access'" class="text-white"
+          (click)="revokeAccess(record)">
+
+          {{
+          record.access_status === 'No Access'
+          ? 'Revoked'
+          : 'Revoke Access'
+          }}
+
+        </button>
+      </div>
+    </div>
+
+    }
+
+  </div>
+
+  <!-- <div class="mt-4">
+    <app-pagination [activePage]="historyCurrentPage" [totalPages]="historyTotalPages"
+      [totalCount]="historyTotalRecords" [pageSize]="historyPageSize" [pageSizeOptions]="historyPageSizeOptions"
+      [startIndex]="historyStartIndex" [endIndex]="historyEndIndex" (pageChange)="onHistoryPageChange($event)"
+      (pageSizeChange)="onHistoryPageSizeChange($event)">
+    </app-pagination>
+  </div> -->
+
+  } @else {
+
+  <div class="text-center py-10 text-slate-500">
+    No access history found.
+  </div>
+  }
+  }
+
+</app-drawer>
+}
+
+
+@if (showDocumentViewer) {
+
+<div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="closeDocumentViewer()">
+
+  <div class="bg-white rounded-2xl shadow-xl w-[96vw] h-[92vh] max-w-[1400px] overflow-hidden flex flex-col"
+    (click)="$event.stopPropagation()">
+
+    <div class="flex items-center justify-between gap-4 px-6 py-4 border-b shrink-0">
+
+      <div class="min-w-0">
+        <h2 class="text-xl font-semibold truncate">
+          {{ selectedDocumentName }}
+        </h2>
+
+        <p class="text-sm text-slate-500">
+          Document Preview
+        </p>
+      </div>
+
+      <button class="text-3xl text-slate-400 hover:text-red-500 shrink-0" (click)="closeDocumentViewer()">
+
+        &times;
+
+      </button>
+
+    </div>
+
+    @if (isPreviewable) {
+
+    @if (isImagePreview) {
+    <div class="flex-1 min-h-0 bg-slate-100 flex items-center justify-center p-3 overflow-hidden">
+      <img [src]="downloadUrl" [alt]="selectedDocumentName" class="max-w-full max-h-full object-contain" />
+    </div>
+    } @else {
+    <iframe [src]="selectedDocumentUrl" class="w-full flex-1 min-h-0 border-0">
+    </iframe>
+    }
+
+    } @else {
+
+    <div class="p-8 flex flex-col gap-4 overflow-auto">
+
+      <h3 class="text-lg font-semibold">
+        Preview Not Available
+      </h3>
+
+      <p class="text-slate-500">
+        This file cannot be previewed in the browser.
+        Download it using the link below.
+      </p>
+
+      <a [href]="downloadUrl" target="_blank" class="bg-blue-500 text-white px-4 py-2 rounded-lg w-fit">
+        Download File
+      </a>
+
+      <div class="bg-slate-100 p-3 rounded text-sm break-all">
+        {{ downloadUrl }}
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>
+
+}

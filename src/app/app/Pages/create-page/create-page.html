@@ -1,0 +1,293 @@
+<div>
+    <div class="flex justify-between">
+
+    <div class="flex-col">
+      <h1 class="text-2xl font-bold text-slate-900">
+        View All Access Records
+      </h1>
+
+      <p class="text-sm text-slate-500 mt-1">
+        List of all document access records.
+      </p>
+    </div>
+    <!-- <div>
+      <z-button (click)="showFilters = !showFilters"
+        class="bg-blue-200 text-blue-600 hover:bg-blue-100 cursor-pointer shadow-sm shadow-blue-300/50 ">
+        <ng-icon name="lucideListFilter" class="w-4 h-4 text-blue-500 mr-1"></ng-icon>
+
+        {{ showFilters ? 'Hide Filters' : 'Filter View' }}
+
+      </z-button>
+    </div> -->
+
+  </div>
+  <div class="stats-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 my-4">
+    <div class="p-5 rounded-xl bg-white border shadow-md shadow-blue-500/30
+        hover:-translate-y-1 transition-all duration-300">
+      <div class=" flex justify-between">
+        <div>
+          <p class="text-slate-500 text-sm">Total documents</p>
+          <h2 class="text-3xl font-bold">{{ statusCounts.total_documents }}</h2>
+        </div>
+        <div class="w-[52px] h-[52px]
+            rounded-2xl
+            bg-blue-100
+            backdrop-blur-md
+            flex items-center justify-center">
+          <ng-icon name="lucideLayers" class="text-blue-500 text-3xl flex items-center justify-center"></ng-icon>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="p-5 rounded-xl bg-white border shadow-md shadow-green-500/30
+        hover:-translate-y-1 transition-all duration-300">
+      <div class="flex justify-between">
+        <div>
+          <p class="text-slate-500 text-sm ">Active</p>
+          <h2 class="text-3xl font-bold text-green-600">{{ statusCounts.active }}</h2>
+        </div>
+        <div class="w-[52px] h-[52px]
+            rounded-2xl
+            bg-green-100
+            backdrop-blur-md
+            flex items-center justify-center">
+          <ng-icon name="lucideActivity" class="text-green-500 text-3xl flex items-center justify-center"></ng-icon>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 rounded-xl bg-white border shadow-md shadow-yellow-500/30
+        hover:-translate-y-1 transition-all duration-300">
+      <div class="flex justify-between">
+        <div>
+          <p class="text-slate-500 text-sm">Expiring soon</p>
+          <h2 class="text-3xl font-bold text-yellow-600">{{ statusCounts.expiring_soon }}</h2>
+        </div>
+        <div class="w-[52px] h-[52px]
+            rounded-2xl
+            bg-yellow-100
+            backdrop-blur-md
+            flex items-center justify-center">
+          <ng-icon name="lucideClockFading" class="text-yellow-500 text-3xl flex items-center justify-center"></ng-icon>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="p-5 rounded-xl bg-white border shadow-md shadow-red-500/30
+        hover:-translate-y-1 transition-all duration-300">
+      <div class="flex justify-between">
+        <div>
+          <p class="text-slate-500 text-sm">Expired / Cancelled</p>
+          <h2 class="text-3xl font-bold text-red-600">{{ statusCounts.expired_cancelled }}</h2>
+        </div>
+        <div class="w-[52px] h-[52px]
+            rounded-2xl
+            bg-red-100
+            backdrop-blur-md
+            flex items-center justify-center">
+          <ng-icon name="lucideShieldAlert" class="text-red-500 text-3xl flex items-center justify-center"></ng-icon>
+
+        </div>
+      </div>
+
+    </div>
+
+
+  </div>
+
+
+
+  <!-- @if (showFilters) { -->
+  <div class="filters-card access-filters">
+
+    <div class="filter-item">
+      <label>Document ID</label>
+      <input z-input placeholder="Document ID" [(ngModel)]="filters.documentId">
+    </div>
+
+    <div class="filter-item">
+      <label>Email</label>
+      <input z-input placeholder="Counterparty Email" [(ngModel)]="filters.counterpartyEmail">
+    </div>
+
+    <div class="filter-item">
+      <label>Name</label>
+      <input z-input placeholder="Counterparty Name" [(ngModel)]="filters.counterpartyName">
+    </div>
+
+    <div class="filter-actions">
+      <button z-button class="bg-blue-500 text-white pb-0.5 cursor-pointer hover:" (click)="applyFilters()">
+        Apply
+      </button>
+
+      <button z-button zType="outline" class="pb-0.5 cursor-pointer" (click)="clearFilters()">
+        Clear
+      </button>
+    </div>
+
+  </div>
+  <!-- } -->
+
+
+</div>
+  @if (errorMessage) {
+  <z-alert zType="destructive" [zTitle]="'Error'" [zDescription]="errorMessage"></z-alert>
+  }
+@if (!errorMessage) {
+  <app-dynamic-table [isLoading]="loading" [data]="recordsAccess" [columns]="columns" [serverSide]="true"
+    [currentPageServer]="currentPage" [totalPagesServer]="totalPages" [totalItemsServer]="totalRecords"
+    [pageSize]="pageSize" [sortBy]="sortBy" [sortOrder]="sortOrder" [sortableColumns]="sortableColumns"
+    (sortChange)="onSortChange($event)" (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+
+    <ng-template #cellTemplate let-value let-col="column" let-item="item">
+
+      <!-- @if (col === 'id') {
+      {{ ((currentPage - 1) * pageSize) + recordsAccess.indexOf(item) + 1 }}
+      } -->
+      @if (col === 'access_url') {
+      <button type="button" class="text-blue-600 underline text-left cursor-pointer" (click)="openUrlPopup(item.access_url)">
+        {{ getFileNameFromUrl(item.access_url) }}
+      </button>
+      }
+      @else if (col === 'counterparty') {
+      <div>
+        <p class="font-medium text-slate-900">
+          {{ item.counterparty_name }}
+        </p>
+        <p class="text-sm text-slate-500">
+          {{ item.counterparty_email }}
+        </p>
+      </div>
+      }
+
+      @else if (col === 'expires_at') {
+      {{ formatExpiryDate(item.expires_at) }}
+      }
+
+      @else if (col === 'days_left') {
+      {{ getDaysLeft(item.expires_at) }}
+      }
+
+      @else if (col === 'access_status') {
+
+      <span class="status-pill" [ngClass]="getAccessStatusClass(item)">
+        {{ item.access_status === 'No Access' ? 'Expired' : item.access_status }}
+      </span>
+
+      }
+      @else if (col === 'actions') {
+      <div class="flex gap-2">
+
+        <button z-button class="bg-blue-500 text-white hover:bg-blue-600" (click)="openEditAccess(item)">
+          <ng-icon name="lucideSquarePen" class="w-4 h-4 text-white"></ng-icon>
+
+        </button>
+
+        <button z-button class="transition-all duration-200" [class.bg-red-500]="item.access_status !== 'No Access'"
+          [class.hover:bg-red-600]="item.access_status !== 'No Access'"
+          [class.text-white]="item.access_status !== 'No Access'"
+          [class.bg-slate-300]="item.access_status === 'No Access'"
+          [class.text-slate-500]="item.access_status === 'No Access'"
+          [class.cursor-not-allowed]="item.access_status === 'No Access'"
+          [disabled]="item.access_status === 'No Access'" (click)="revokeAccess(item)">
+          {{ item.access_status === 'No Access' ? 'Revoked' : 'Revoke' }}
+        </button>
+
+      </div>
+      } @else {
+
+      {{ value }}
+
+      }
+
+    </ng-template>
+
+  </app-dynamic-table>
+
+}
+
+
+
+@if (showEditAccessSidenav) {
+<div class="batch-backdrop" (click)="closeEditAccess()"></div>
+}
+
+<mat-sidenav-container class="edit-sidenav-container">
+  <mat-sidenav mode="over" position="end" [opened]="showEditAccessSidenav" class="edit-sidenav">
+
+    <h2 class="text-xl font-semibold mb-4">Edit Access</h2>
+
+    <p class="text-sm text-slate-500 mb-4">
+      {{ selectedAccess?.counterparty_name }} -
+      {{ selectedAccess?.counterparty_email }}
+    </p>
+
+    <div class="flex flex-col gap-4">
+      <div>
+        <label>Expiry Date</label>
+      <mat-form-field appearance="fill" class="custom-date-picker" (click)="picker.open()">
+
+          <!-- <input matInput [matDatepicker]="picker" placeholder="Choose expiry date" [(ngModel)]="editExpiryDate"
+            name="expiryDate"> -->
+            <input matInput [matDatepicker]="picker " placeholder="Choose expiry date" [(ngModel)]="editExpiryDate"
+          name="expiryDate" readonly (click)="$event.stopPropagation(); picker.open()" />
+
+          <mat-datepicker-toggle matIconSuffix [for]="picker">
+          </mat-datepicker-toggle>
+
+          <mat-datepicker #picker></mat-datepicker>
+
+        </mat-form-field>
+      </div>
+
+      <div>
+        <label>Expiry Time</label>
+
+        <input [ngxTimepicker]="timePicker" readonly placeholder="Choose expiry time" [(ngModel)]="editExpiryTime"
+          class="border border-gray-200 rounded-md px-4 py-1.5" />
+
+        <ngx-material-timepicker #timePicker></ngx-material-timepicker>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6">
+        <z-button mat-stroked-button (click)="closeEditAccess()">Cancel</z-button>
+
+        <z-button mat-raised-button class="bg-blue-500 text-white" (click)="updateAccess()">
+          Update
+        </z-button>
+      </div>
+    </div>
+
+  </mat-sidenav>
+</mat-sidenav-container>
+@if (showUrlPopup) {
+<div class="fixed inset-0 bg-black/40 flex items-center backdrop-blur-sm  justify-center z-50">
+  <div class="bg-white rounded-xl shadow-lg p-5 w-150 max-w-[95%] p-5 max-h-[85vh] overflow-hidden">
+
+    <h2 class="text-lg font-semibold mb-3">Full Access URL</h2>
+
+    <p class="break-all text-sm bg-slate-100 p-3 rounded-lg">
+      {{ selectedAccessUrl }}
+    </p>
+
+    <div class="flex justify-end gap-2 mt-4">
+      <!-- <a z-button class="bg-blue-500 text-white" [href]="selectedAccessUrl" target="_blank">
+        Open
+      </a> -->
+      <button z-button zType="outline" (click)="copyUrl()">
+
+        <div class="tooltip"><ng-icon name="lucideCopy" class="w-4 h-4"></ng-icon>
+          <span class="tooltiptext">Copy URL</span>
+        </div>
+      </button>
+      <button z-button zType="outline" class="cursor-pointer" (click)="showUrlPopup = false">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>
+}

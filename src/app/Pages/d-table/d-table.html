@@ -1,0 +1,61 @@
+<div class="dynamic-table-wrapper" style="position: relative;">
+  @if (isLoading) {
+  <div class="table-loader-overlay">
+    <app-loader></app-loader>
+  </div>
+  }
+  <div class="table-scroll">
+    <table z-table>
+      <thead z-table-header>
+        <tr z-table-row>
+          @for (col of columns; track col) {
+          <th z-table-head [class.sortable-col]="isSortable(col)" [class.sort-active]="serverSide && sortBy === col"
+            (click)="onHeaderClick(col)">
+            {{ formatHeader(col) | titlecase }}
+
+            @if (isSortable(col)) {
+            <span class="sort-icon ml-2">{{ getSortIcon(col) }}</span>
+            }
+          </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody z-table-body [class.table-loading-blur]="isLoading">
+        @for (item of paginatedData; track item.id || item.batchId || $index) {
+        <tr z-table-row [class.selectable]="clickableRows" (click)="onRowClick(item)">
+          @for (col of columns; track col) {
+          <td z-table-cell>
+            <ng-container *ngTemplateOutlet="
+                  cellTemplate || defaultCell;
+                  context: { $implicit: item[col], column: col, item: item }
+                "></ng-container>
+
+            <ng-template #defaultCell let-value let-col="column">
+              {{ value }}
+            </ng-template>
+          </td>
+          }
+        </tr>
+        }
+        @empty {
+        <tr z-table-row>
+          <td z-table-cell [attr.colspan]="columns.length" class="empty-state">
+            No records found.
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <!-- <button (click)="openDrawer()" class="bg-blue-500 text-white px-4 py-2 rounded">Open Sidebar</button> -->
+  <app-drawer [opened]="drawerOpened" title="Filters" (closed)="drawerOpened = false">
+    <!-- Drawer content can be placed here -->
+    <p>Drawer content goes here.</p>
+  </app-drawer>
+  <app-pagination [activePage]="activePage" [totalPages]="totalPages" [totalCount]="totalCount" [pageSize]="pageSize"
+    [pageSizeOptions]="pageSizeOptions" [startIndex]="startIndex" [endIndex]="endIndex"
+    (pageChange)="onPageChange($event)" (pageSizeChange)="onPageSizeChange($event)">
+  </app-pagination>
+
+</div>

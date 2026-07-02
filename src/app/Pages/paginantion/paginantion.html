@@ -1,0 +1,94 @@
+<div class="w-full mt-6 px-6 py-4
+  rounded-b-3xl
+  border-t border-slate-100
+  bg-white
+  flex flex-col xl:flex-row
+  items-center justify-between
+  gap-4">
+
+  <!-- LEFT -->
+  <div class="text-sm text-slate-500">
+    Showing
+    <span class="text-slate-900 font-semibold">{{ startIndex }}</span>
+    to
+    <span class="text-slate-900 font-semibold">{{ endIndex }}</span>
+    of
+    <span class="text-slate-900 font-semibold">{{ totalCount }}</span>
+    results
+  </div>
+
+  <!-- RIGHT -->
+  <div class="flex items-center gap-4 flex-wrap justify-center">
+
+    <!-- ROWS -->
+    <div class="flex items-center gap-2">
+      <label class="text-xs uppercase font-semibold text-slate-500">
+        Rows:
+      </label>
+
+      <z-select [zValue]="pageSize + ''" (zValueChange)="onPageSizeChangeRaw($any($event).detail)" class="w-20 h-9"
+        zSize="sm">
+
+        @for (size of pageSizeOptions; track size) {
+        <z-select-item [zValue]="size + ''">
+          {{ size }}
+        </z-select-item>
+        }
+
+      </z-select>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="flex items-center gap-2">
+
+      <!-- PREVIOUS -->
+      <button (click)="previousPage()" [disabled]="activePage === 1" class="h-9 px-4 rounded-xl
+        border border-blue-100
+        bg-blue-1 00
+        text-blue-700
+        text-sm font-medium
+        hover:bg-blue-100
+        disabled:opacity-40
+        transition-all duration-200">
+
+        Previous
+      </button>
+
+      <!-- PAGE NUMBERS -->
+      @for (page of totalPagesArray; track page) {
+
+      @if (
+      page === 1 ||
+      page === totalPages ||
+      (page >= activePage - 1 && page <= activePage + 1) ) { <button (click)="goToPage(page)" class="w-9 h-9 rounded-xl
+            text-sm font-semibold
+            transition-all duration-200" [class.bg-blue-600]="page === activePage"
+        [class.text-white]="page === activePage" [class.shadow-lg]="page === activePage"
+        [class.shadow-blue-200]="page === activePage" [class.bg-blue-50]="page !== activePage"
+        [class.text-blue-700]="page !== activePage" [class.hover:bg-blue-100]="page !== activePage">
+
+        {{ page }}
+
+        </button>
+
+        }
+        }
+
+        <!-- NEXT -->
+        <button (click)="nextPage()" [disabled]="activePage === totalPages" class="h-9 px-4 rounded-xl
+        border border-blue-100
+        bg-blue-50
+        text-blue-700
+        text-sm font-medium
+        hover:bg-blue-100
+        disabled:opacity-40
+        transition-all duration-200">
+
+          Next
+        </button>
+
+    </div>
+
+  </div>
+
+</div>

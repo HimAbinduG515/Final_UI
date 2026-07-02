@@ -1,0 +1,460 @@
+<div class="availability-result mt-4 bg-white rounded-xl shadow-sm">
+    <div class="filters-card flex justify-between items-center border-b rounded-t-[13px] " style=" padding: 14px; background: white;  ">
+        <div class="filter-grid flex gap-3">
+            <div class="filter-group flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-500 uppercase">Latitude</label>
+                <input z-input type="number" [(ngModel)]="latitude" placeholder="0.00" class="w-25 block" />
+            </div>
+            <div class="filter-group flex items-center  gap-2">
+                <label class="text-xs font-semibold text-slate-500  uppercase">Longitude</label>
+                <input z-input type="number" [(ngModel)]="longitude" placeholder="0.00" class="w-25 block" />
+            </div>
+            <div class="filter-group flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-500 uppercase">Radius (KM)</label>
+                <input z-input type="number" [(ngModel)]="radius" placeholder="10" class="w-25 block" />
+            </div>
+        </div>
+
+        <div class="filter-actions flex justify-end gap-2 ">
+            <button z-button zType="default" class="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+                (click)="clearFilters()">Clear</button>
+            <button z-button zType="default" class="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+                (click)="searchAvailability()" [disabled]="loading">
+                <ng-icon name="lucideSearch" class="w-4 h-4 text-white mr-1"></ng-icon>
+                Search Records
+            </button>
+        </div>
+        <div class="view-toggle" (click)="showMap = !showMap; onMapToggle(showMap)">
+
+            <span class="view-label" [class.active]="!showMap">
+                List View
+            </span>
+
+            <div class="toggle-track" [class.map-active]="showMap">
+
+                <div class="toggle-thumb">
+                    <ng-icon [name]="showMap ? 'lucideMap' : 'lucideList'" class="toggle-icon">
+                    </ng-icon>
+                </div>
+
+            </div>
+
+            <span class="view-label" [class.active]="showMap">
+                Map View
+            </span>
+
+        </div>
+
+
+    </div>
+
+    <!-- @if (loading) {
+<app-loader message="Searching SP availability..."></app-loader>
+} -->
+    @if (errorMessage) {
+    <z-alert zType="destructive" [zTitle]="'Error'" [zDescription]="errorMessage" class="border-white"></z-alert>
+    }
+     @else if (notFound) {
+    <z-alert zType="default" [zTitle]="'No SPs Found'"
+        [zDescription]="'No service providers found within the specified radius. Try increasing the radius or adjusting the location.'"
+        class="text-yellow-600 border-yellow-600/50 bg-yellow-50 "></z-alert>
+    }
+    @if (successMessage) {
+    <z-alert zType="default" [zTitle]="'Success'" [zDescription]="successMessage"
+        class="text-green-600 border-green-600/50 bg-green-50"></z-alert>
+    }
+    @if (infoMessage) {
+    <z-alert zType="default" [zTitle]="'Info'" [zDescription]="infoMessage"
+        class="text-blue-600 border-blue-600/50 bg-blue-50"></z-alert>
+    }
+    @if (availabilityResponse && 
+  availabilityResponse &&
+  !errorMessage &&
+  !successMessage &&
+  !infoMessage &&
+  !notFound) {
+    <div class="availability-result bg-white rounded-b-[13px] ">
+        @if (showMap && availabilityResponse && !notFound ) {
+        <div class="map-card ">
+            <div id="spMap"></div>  
+        </div>
+        } @else{
+        <div class="result-summary justify-between items-center p-2">
+
+            <div class="flex gap-8 m-3 ml-6 mt-8">
+
+                <div class="result-stat">
+                    <span class="stat-label text-sm text-slate-500 font-semibold block uppercase">
+                        Total SPs
+                    </span>
+                    <span class="stat-value text-2xl font-bold text-slate-900">
+                        {{ availabilityResponse.sp_count }}
+                    </span>
+                </div>
+
+                <div class="result-stat">
+                    <span class="stat-label text-sm text-slate-500 font-semibold block uppercase">
+                        Radius
+                    </span>
+                    <span class="stat-value text-2xl font-bold text-slate-900">
+                        {{ availabilityResponse.radius }} KM
+                    </span>
+                </div>
+
+            </div>
+
+
+
+            <div class="result-ids-section  m-6">
+                <h4 class="text-sm font-bold text-slate-700 mb-3">
+                    Available SP IDs
+                </h4>
+                <div class="ids-grid flex flex-wrap gap-2">
+                    @for (id of (availabilityResponse.ids || []).slice(0, visibleIdsCount); track id) {
+                    <button z-button
+                        class="cursor-pointer id-chip bg-blue-100 hover:bg-blue-400 hover:text-white text-blue-600 "
+                        (click)="openSpDetails(id)">
+                        {{ id }}
+                    </button>
+                    }
+                </div>
+                @if ((availabilityResponse.ids || []).length > 59) {
+                <div class="ids-actions flex gap-2 mt-6">
+                    @if (visibleIdsCount < availabilityResponse.ids.length) { <button z-button zType="default"
+                        class="cursor-pointer bg-blue-500 text-white hover:bg-blue-600" (click)="showMoreIds()">
+                        View All
+                        </button>
+                        }
+                        @if (visibleIdsCount > 59) {
+                        <button z-button zType="default" class="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+                            (click)="showLessIds()">
+                            Show Less
+                        </button>
+                        }
+                </div>
+                }
+            </div>
+        </div>
+        }
+    </div>
+    }
+    @else if (loading) {
+    <app-loader message="Searching SP availability..."></app-loader>
+    }
+
+    @else if(!notFound && !errorMessage) {
+    <div class="availability-result mt-6 bg-white p-6  rounded-xl " [class.disabled-section]="loading">
+
+
+        <div class="empty-state" [class.disabled-section]="loading">
+
+            <div class="empty-icon">
+                <ng-icon name="lucideSearchAlert"></ng-icon>
+            </div>
+
+            <h3>No active search initiated</h3>
+
+            <p>
+                Search for Service Providers by location. Enter coordinates and
+                a radius to view available SPs nearby.
+            </p>
+
+        </div>
+    </div>
+    }
+    
+</div>
+<app-drawer
+    [opened]="showSpDrawer"
+    title="SP Profile Details"
+    (closed)="closeSpDrawer()">
+
+    @if (spLoading) {
+        <app-loader message="Loading SP Details..."></app-loader>
+    }
+
+    @if (spErrorMessage) {
+        <z-alert
+            zType="destructive"
+            [zTitle]="'Error'"
+            [zDescription]="spErrorMessage">
+        </z-alert>
+    }
+
+    @if (selectedSp) {
+        <div class="bg-white/70 backdrop-blur-md border border-slate-200/50 rounded-2xl p-6 shadow-sm space-y-6 max-w-md mx-auto">
+            
+            <div class="flex flex-col items-center text-center relative pt-4">
+                <div class="w-24 h-24 bg-gradient-to-b from-slate-100 to-slate-200 rounded-full flex items-center justify-center border border-slate-300/60 shadow-inner mb-4">
+                    <img src="profile.png">
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 tracking-tight">{{ selectedSp.sp_name }}</h2>
+                <p class="text-sm font-medium text-slate-500 mt-0.5">Service Provider ID {{ selectedSp.id }}</p>
+            </div>
+
+            <hr class="border-slate-200/60" />
+
+            <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <div class="p-2 bg-slate-100 rounded-xl text-slate-600 w-12 h-12">
+                        <img src="circle.png">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 tracking-wider uppercase">District</label>
+                        <p class="font-semibold text-slate-800 text-base mt-0.5">{{ selectedSp.district_name }}</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="p-2 bg-slate-100 rounded-xl text-slate-600 w-12 h-12">
+                        <img src="latitude.png">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-400 tracking-wider uppercase">Coordinates</label>
+                        <p class="font-semibold text-slate-800 text-sm break-all mt-0.5">{{ selectedSp.sp_coordinates }}</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</app-drawer>
+
+
+
+
+<!-- 
+<div class="dashboard-workspace flex flex-col h-[calc(100vh-64px)] overflow-hidden p-4 gap-4">
+    
+    <div class="filters-card flex flex-wrap justify-between items-center gap-4 bg-white p-3 rounded-xl border border-slate-200 shadow-sm shrink-0">
+        
+        <div class="filter-grid flex flex-wrap items-center gap-4">
+            <div class="filter-group flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Lat</label>
+                <input z-input type="number" [(ngModel)]="latitude" placeholder="0.00" class="w-24 px-2 py-1 text-sm border rounded-md" />
+            </div>
+            <div class="filter-group flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Long</label>
+                <input z-input type="number" [(ngModel)]="longitude" placeholder="0.00" class="w-24 px-2 py-1 text-sm border rounded-md" />
+            </div>
+            <div class="filter-group flex items-center gap-2">
+                <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Radius (KM)</label>
+                <input z-input type="number" [(ngModel)]="radius" placeholder="10" class="w-24 px-2 py-1 text-sm border rounded-md" />
+            </div>
+            
+            <div class="filter-actions flex items-center gap-2 border-l pl-4 border-slate-200">
+                <button z-button zType="default" class="cursor-pointer px-3 py-1 text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition"
+                    (click)="clearFilters()">Clear</button>
+                <button z-button zType="default" class="cursor-pointer flex items-center gap-1 px-3 py-1 text-sm bg-blue-500 text-white hover:bg-blue-600 rounded-md transition"
+                    (click)="searchAvailability()" [disabled]="loading">
+                    <ng-icon name="lucideSearch" class="w-4 h-4"></ng-icon>
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <div class="view-toggle flex items-center gap-2 cursor-pointer bg-slate-100 p-1 rounded-lg" (click)="showMap = !showMap; onMapToggle(showMap)">
+            <span class="view-label text-xs font-medium px-2 py-1 rounded" [class.bg-white]="!showMap" [class.shadow-sm]="!showMap">List View</span>
+            <span class="view-label text-xs font-medium px-2 py-1 rounded" [class.bg-white]="showMap" [class.shadow-sm]="showMap">Map View</span>
+        </div>
+    </div>
+
+    @if (notFound || errorMessage || successMessage || infoMessage) {
+    <div class="alert-container shrink-0 z-10">
+        @if (notFound) {
+        <z-alert zType="default" [zTitle]="'No SPs Found'" [zDescription]="'No service providers found within the specified radius.'" class="text-yellow-600 border-yellow-600/50 bg-yellow-50"></z-alert>
+        }
+        @if (errorMessage) {
+        <z-alert zType="destructive" [zTitle]="'Error'" [zDescription]="errorMessage"></z-alert>
+        }
+        @if (successMessage) {
+        <z-alert zType="default" [zTitle]="'Success'" [zDescription]="successMessage" class="text-green-600 border-green-600/50 bg-green-50"></z-alert>
+        }
+        @if (infoMessage) {
+        <z-alert zType="default" [zTitle]="'Info'" [zDescription]="infoMessage" class="text-blue-600 border-blue-600/50 bg-blue-50"></z-alert>
+        }
+    </div>
+    }
+
+    <div class="main-content-layout flex-1 flex gap-4 min-h-0 relative">
+        
+        @if (loading) {
+        <div class="absolute inset-0 bg-white/70 backdrop-blur-xs flex items-center justify-center z-50 rounded-xl">
+            <app-loader message="Searching SP availability..."></app-loader>
+        </div>
+        }
+
+        @if (showMap) {
+        <div class="map-panel flex-1 bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col h-full relative">
+            <div id="spMap" class="w-full h-full flex-1"></div>
+            
+            @if (availabilityResponse) {
+            <div class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-lg border border-slate-200 shadow-md z-[1000] flex gap-4">
+                <div>
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">Total SPs</span>
+                    <span class="text-lg font-bold text-slate-800">{{ availabilityResponse.sp_count }}</span>
+                </div>
+                <div class="border-l pl-3 border-slate-200">
+                    <span class="block text-[10px] font-bold text-slate-400 uppercase">Radius</span>
+                    <span class="text-lg font-bold text-slate-800">{{ availabilityResponse.radius }} KM</span>
+                </div>
+            </div>
+            }
+        </div>
+        }
+
+        <div [class.w-80]="showMap" [class.flex-1]="!showMap" class="results-panel bg-white border border-slate-200 rounded-xl shadow-sm flex flex-col h-full overflow-hidden transition-all duration-300">
+            
+            @if (availabilityResponse) {
+                <div class="p-4 border-b border-slate-100 bg-slate-50/50 shrink-0">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Available SP IDs</h4>
+                        <span class="bg-blue-100 text-blue-700 text-xs px-2 py-0.5 rounded-full font-bold">
+                            {{ availabilityResponse.sp_count }} Found
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-4 overflow-y-auto flex-1 content-start">
+                    <div class="ids-grid flex flex-wrap gap-2">
+                        @for (id of (availabilityResponse.sp_ids || []).slice(0, visibleIdsCount); track id) {
+                        <button z-button
+                            class="cursor-pointer text-xs font-medium px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-500 hover:text-white text-blue-600 border border-blue-100/50 transition-all duration-150"
+                            (click)="viewSp(id)">
+                            {{ id }}
+                        </button>
+                        }
+                    </div>
+
+                    @if ((availabilityResponse.sp_ids || []).length > 59) {
+                    <div class="ids-actions flex gap-2 mt-4 pt-3 border-t border-slate-100 shrink-0">
+                        @if (visibleIdsCount < availabilityResponse.sp_ids.length) {
+                        <button z-button zType="default" class="w-full cursor-pointer py-1.5 text-xs bg-blue-500 text-white hover:bg-blue-600 rounded-md transition" (click)="showMoreIds()">
+                            View All
+                        </button>
+                        }
+                        @if (visibleIdsCount > 59) {
+                        <button z-button zType="default" class="w-full cursor-pointer py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition" (click)="showLessIds()">
+                            Show Less
+                        </button>
+                        }
+                    </div>
+                    }
+                </div>
+            }
+            @else {
+                <div class="empty-state-container flex-1 flex flex-col items-center justify-center p-8 text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 mb-3 border border-slate-100">
+                        <ng-icon name="lucideSearchAlert" class="w-6 h-6"></ng-icon>
+                    </div>
+                    <h3 class="text-sm font-semibold text-slate-800 mb-1">No active search initiated</h3>
+                    <p class="text-xs text-slate-500 max-w-xs leading-relaxed">
+                        Enter coordinates and a radius above to seamlessly pinpoint active Service Providers within the designated geographical boundary.
+                    </p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div> -->
+
+
+
+
+
+
+
+
+<!-- 
+<div class="filters-card flex justify-between"
+    style="margin-bottom: 24px; padding: 24px; background: white; border-radius: 8px; border: 1px solid #e2e8f0;">
+    <div class="filter-grid flex gap-3">
+        <div class="filter-group flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-slate-500 uppercase">Latitude</label>
+            <input z-input type="number" [(ngModel)]="latitude" placeholder="0.00" class="w-full block" />
+        </div>
+        <div class="filter-group flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-slate-500 uppercase">Longitude</label>
+            <input z-input type="number" [(ngModel)]="longitude" placeholder="0.00" class="w-full block" />
+        </div>
+        <div class="filter-group flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-slate-500 uppercase">Radius (KM)</label>
+            <input z-input type="number" [(ngModel)]="radius" placeholder="10" class="w-full block" />
+        </div>
+    </div>
+    <div class="filter-actions flex justify-end">
+        <button z-button zType="default" class="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+            (click)="searchAvailability()" [disabled]="loading">
+            <ng-icon name="lucideSearch" class="w-4 h-4 text-white mr-1"></ng-icon>
+            Search Records
+        </button>
+    </div>
+</div>
+
+@if (notFound) {
+    <z-alert zType="default" [zTitle]="'No SPs Found'" [zDescription]="'No service providers found within the specified radius. Try increasing the radius or adjusting the location.'"
+        class="text-yellow-600 border-yellow-600/50 bg-yellow-50" ></z-alert>
+    }
+
+@if (loading) {
+<app-loader message="Searching SP availability..."></app-loader>
+}
+
+@if (errorMessage) {
+<z-alert zType="destructive" [zTitle]="'Error'" [zDescription]="errorMessage"></z-alert>
+}
+
+@if (successMessage) {
+<z-alert zType="default" [zTitle]="'Success'" [zDescription]="successMessage"
+    class="text-green-600 border-green-600/50 bg-green-50"></z-alert>
+}
+
+@if (infoMessage) {
+<z-alert zType="default" [zTitle]="'Info'" [zDescription]="infoMessage"
+    class="text-blue-600 border-blue-600/50 bg-blue-50"></z-alert>
+}
+
+@if (availabilityResponse) {
+<div class="availability-result mt-6 bg-white p-6 border rounded-xl shadow-sm">
+    <div class="result-summary flex gap-8 mb-6 border-b pb-4">
+        <div class="result-stat">
+            <span class="stat-label text-sm text-slate-500 font-semibold block uppercase">Total SPs</span>
+            <span class="stat-value text-2xl font-bold text-slate-900">{{ availabilityResponse.sp_count }}</span>
+        </div>
+        <div class="result-stat">
+            <span class="stat-label text-sm text-slate-500 font-semibold block uppercase">Radius</span>
+            <span class="stat-value text-2xl font-bold text-slate-900">{{ availabilityResponse.radius }} KM</span>
+        </div>
+    </div>
+
+    <div class="result-ids-section">
+        <h4 class="text-sm font-bold text-slate-700 mb-3">Available SP IDs</h4>
+        <div class="ids-grid flex flex-wrap gap-2">
+            @for (id of (availabilityResponse.sp_ids || []).slice(0, visibleIdsCount); track id) {
+            <button z-button class="cursor-pointer id-chip bg-blue-100 hover:bg-blue-400 hover:text-white text-blue-600 border-0"
+                (click)="viewSp(id)">
+                {{ id }}
+            </button>
+            }
+        </div>
+
+        @if ((availabilityResponse.sp_ids || []).length > 59) {
+        <div class="ids-actions flex gap-2" style="margin-top: 16px;">
+            @if (visibleIdsCount < availabilityResponse.sp_ids.length) { <button z-button zType="default"
+                class=" cursor-pointer bg-blue-500 text-white hover:bg-blue-600" (click)="showMoreIds()">
+                View All
+                </button>
+                }
+                @if (visibleIdsCount > 59) {
+                <button z-button zType="default" class=" cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+                    (click)="showLessIds()">
+                    Show Less
+                </button>
+                }
+        </div>
+        }
+    </div>
+</div>
+} -->

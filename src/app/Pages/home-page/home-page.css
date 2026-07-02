@@ -1,0 +1,11 @@
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 24px;
+  }
+  .page-subtitle {
+    font-size: 13px;
+  }
+  .app-v-nav{
+    display: none;
+  }
+}

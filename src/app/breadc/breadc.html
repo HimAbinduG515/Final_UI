@@ -1,0 +1,18 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="display: flex; list-style: none; gap: 8px; padding: 0;">
+    <!-- Loop through each crumb passed to the component -->
+    @for (crumb of crumbs; track crumb.label) {
+      <li>
+        <!-- If it has a URL, make it a clickable link -->
+        @if (crumb.url) {
+          <a [routerLink]="crumb.url" style="text-decoration: none; color: #007bff;">{{ crumb.label }}</a>
+          <span style="margin-left: 8px; color: #6c757d;">></span>
+        } 
+        <!-- If it has no URL, it's the current page, just show the text -->
+        @else {
+          <span style="color: #6c757d;">{{ crumb.label }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

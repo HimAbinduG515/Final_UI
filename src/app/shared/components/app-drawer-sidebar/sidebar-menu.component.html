@@ -1,0 +1,18 @@
+@if (opened) {
+<mat-sidenav-container class="drawer-container" [hasBackdrop]="true" (backdropClick)="close()">
+    <mat-sidenav position="end" mode="over" [opened]="opened" [style.width]="width" class="drawer-panel">
+        <div class="drawer-header">
+            <h2>{{ title }}</h2>
+
+            <button type="button" (click)="close()" aria-label="Close drawer">
+                &times;
+            </button>
+            <!-- <button z-button (click)="close()">close</button> -->
+        </div>
+
+        <ng-content></ng-content>
+    </mat-sidenav>
+
+    <mat-sidenav-content></mat-sidenav-content>
+</mat-sidenav-container>
+}

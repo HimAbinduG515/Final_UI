@@ -1,0 +1,145 @@
+.map-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+#spMap {
+    width: 100%;
+    height: 500px;
+}
+
+.view-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 7px;
+    /* -webkit-user-select: none; */
+    user-select: none;
+    justify-content: flex-end;
+    margin: 3px;
+}
+
+.view-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #b5b5b5;
+    }
+
+.view-label.active {
+    color: #155DFC;
+}
+
+.toggle-track {
+    width: 44px;
+    height: 24px;
+    background: #2b60ff;
+    border-radius: 6px;
+    position: relative;
+    /* transition: all .4s ease; */
+}
+.toggle-track.map-active {
+    background: #63cdfe; 
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 2.5px;
+    left: 4px;
+
+    width: 18px;
+    height: 18px;
+
+    background: white;
+    border-radius: 4px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: all .4s ease;
+}
+
+.map-active .toggle-thumb {
+    transform: translateX(18px);
+}
+
+.toggle-icon {
+    font-size: 14px;
+    color:#155DFC;
+}
+.map-active .toggle-icon{
+    color:#7eb4ff;
+}
+
+.thumb-text {
+    font-size: 9px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.empty-state {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+}
+
+.empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: #eef2ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-icon ng-icon {
+    font-size: 32px;
+    color: #818cf8;
+}
+
+.empty-state h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.empty-state p {
+    max-width: 420px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+}
+.availability-result-wrapper {
+    position: relative;
+}
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.7);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+}
+
+.disabled-section {
+    pointer-events: none;
+    opacity: 0.6;
+}
+

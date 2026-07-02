@@ -1,0 +1,72 @@
+<div class="w-54 h-screen bg-[#f0f5fc] flex flex-col justify-between shadow-md py-6 px-4 border-r border-gray-100">
+
+  <!-- Top Section: Brand & Nav Links -->
+  <div>
+    <!-- Logo Area -->
+    <div class="flex items-center gap-3  mb-10">
+      <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
+        SP
+      </div>
+      <div>
+        <h2 class="text-sm font-bold text-gray-900 leading-tight">SP Management</h2>
+        <span class="text-xs text-gray-500">Manage Your Records...</span>
+      </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex flex-col gap-2">
+      <!-- Inactive State -->
+      <a routerLink="/batches" [ngClass]="{
+    'bg-blue-500 text-white shadow-md shadow-blue-500/30': isBatchesActive(),
+    'text-gray-600': !isBatchesActive()
+  }" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-blue-400 hover:text-white transition-all cursor-pointer">
+        <ng-icon name="lucideFolder" class="w-5 h-5"></ng-icon>
+        Batches
+      </a>
+
+
+      <a routerLink="/sp-page" [ngClass]="{
+    'bg-blue-500 text-white shadow-md shadow-blue-500/30': isSpActive(),
+    'text-gray-600': !isSpActive()
+  }" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-blue-400 hover:text-white transition-all cursor-pointer">
+        <ng-icon name="lucideUsers" class="w-5 h-5"></ng-icon>
+        SP Records
+      </a>
+
+      <a routerLink="/d-table" routerLinkActive="bg-blue-500 text-white shadow-md shadow-blue-500/30"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-blue-400 hover:text-white transition-all cursor-pointer">
+        <ng-icon name="lucideFileText" class="w-5 h-5"></ng-icon>
+        Documents
+      </a>
+
+      <a routerLink="/create-page" routerLinkActive="bg-blue-500 text-white shadow-md shadow-blue-500/30"
+        class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-blue-400 hover:text-white transition-all cursor-pointer">
+        <ng-icon name="lucideEye" class="w-5 h-5"></ng-icon>
+        View All
+      </a>
+
+      <!-- <a routerLink="/settings" routerLinkActive="bg-blue-600 text-white shadow-md shadow-blue-500/30" 
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-100 transition-all cursor-pointer">
+        <ng-icon name="lucideSettings" class="w-5 h-5"></ng-icon>
+        Settings
+      </a> -->
+    </nav>
+  </div>
+
+  <!-- Bottom Section: Upgrade & Logout -->
+  <div class="flex flex-col gap-4">
+    <!-- 
+    <a href="#" class="flex items-center gap-3 px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+      <ng-icon name="lucideHelpCircle" class="w-5 h-5"></ng-icon>
+      Help Center
+    </a> -->
+
+    <span
+      class="link flex items-center gap-3 px-4 py-2 text-sm font-medium text-red-500 hover:text-red-600 transition-colors cursor-pointer hover:bg-red-100 rounded-xl"
+      (click)="goToLogin()">
+      <ng-icon name="lucideLogOut" class="w-5 h-5"></ng-icon>
+      Log Out
+    </span>
+  </div>
+
+</div>

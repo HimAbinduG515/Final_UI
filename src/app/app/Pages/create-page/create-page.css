@@ -1,0 +1,336 @@
+.edit-sidenav-container {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+.edit-sidenav {
+  width: 420px !important;
+  height: 100vh !important;
+  padding: 28px !important;
+  background: #ffffff !important;
+  pointer-events: auto !important;
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.14) !important;
+}
+
+.batch-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+::ng-deep .custom-date-picker .mat-mdc-text-field-wrapper {
+  height: 38px !important;
+  background: #ffffff !important;
+  border: 1px solid #dbe3ef !important;
+  border-radius: 12px !important;
+  padding: 0 12px !important;
+  box-shadow: none !important;
+}
+
+/* REMOVE MATERIAL BACKGROUND */
+::ng-deep .custom-date-picker .mdc-text-field {
+  background: transparent !important;
+}
+
+/* REMOVE LINE RIPPLE */
+::ng-deep .custom-date-picker .mdc-line-ripple {
+  display: none !important;
+}
+
+/* REMOVE OUTLINE COMPLETELY */
+::ng-deep .custom-date-picker .mdc-notched-outline {
+  display: none !important;
+}
+
+/* INPUT ALIGNMENT */
+::ng-deep .custom-date-picker .mat-mdc-form-field-flex {
+  align-items: center !important;
+  height: 38px !important;
+}
+
+/* INPUT AREA */
+::ng-deep .custom-date-picker .mat-mdc-form-field-infix {
+  min-height: 38px !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+/* REMOVE EXTRA SPACE */
+::ng-deep .custom-date-picker .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* INPUT TEXT */
+::ng-deep .custom-date-picker input {
+  font-size: 14px !important;
+  color: #0f172a !important;
+  font-weight: 500;
+}
+
+/* PLACEHOLDER */
+::ng-deep .custom-date-picker input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* ICON */
+::ng-deep .custom-date-picker .mat-datepicker-toggle {
+  color: #3b82f6 !important;
+}
+
+/* CALENDAR ICON */
+::ng-deep .custom-date-picker .mat-datepicker-toggle {
+  color: #3b82f6 !important;
+}
+
+/* POPUP */
+::ng-deep .mat-datepicker-content {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12) !important;
+  overflow: hidden;
+}
+
+/* CALENDAR */
+::ng-deep .mat-calendar {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+/* HEADER */
+::ng-deep .mat-calendar-header {
+  background: #f8fafc !important;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* MONTH/YEAR */
+::ng-deep .mat-calendar-period-button {
+  color: #0f172a !important;
+  font-weight: 600;
+}
+
+/* NAV BUTTONS */
+::ng-deep .mat-calendar-previous-button,
+::ng-deep .mat-calendar-next-button {
+  color: #3b82f6 !important;
+}
+
+/* SELECTED DATE */
+/* ::ng-deep .mat-calendar-body-selected {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+} */
+
+/* RANGE BG */
+::ng-deep .mat-calendar-body-in-range::before {
+  background: #dbeafe !important;
+}
+
+/* HOVER */
+::ng-deep .mat-calendar-body-cell:hover .mat-calendar-body-cell-content {
+  background: #dbeafe !important;
+  border-radius: 50%;
+}
+/* TIME PICKER ABOVE EVERYTHING */
+::ng-deep .cdk-overlay-container {
+  z-index: 999999 !important;
+}
+
+::ng-deep .cdk-overlay-pane {
+  z-index: 999999 !important;
+}
+
+::ng-deep .ngx-material-timepicker-overlay {
+  z-index: 999999 !important;
+}
+
+::ng-deep .timepicker-overlay {
+  z-index: 999999 !important;
+}
+
+::ng-deep .timepicker-backdrop-overlay {
+  z-index: 999998 !important;
+}
+::ng-deep .mat-mdc-tooltip {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black; 
+  cursor: pointer;
+}
+
+.filters-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+/* Tooltip text */
+.tooltiptext {
+  visibility: hidden;
+  width: 70px;
+  background-color: black;
+  color: #ffffff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 65%;
+  margin-left: -65px;
+}
+
+/* Show the tooltip text on hover */
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+.filters-card {
+  margin-bottom: 18px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 14px;
+  flex: 1;
+}
+
+.filters-grid input,
+.filter-select {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.apply-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+.clear-btn {
+  background: white;
+}
+
+.access-filters {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 18px 22px;
+}
+
+.filter-item {
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.filter-item label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.filter-item input {
+  height: 33px;
+  border-radius: 12px;
+  border: 1px solid #dbe3ef;
+  background: #f8fafc;
+  transition: all 0.2s ease;
+  padding: 0% 12px  !important;
+}
+
+.filter-item input:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.apply-btn {
+  background: #3b82f6;
+  color: white;
+  height: 42px;
+  padding-inline: 18px;
+  border-radius: 12px;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+.clear-btn {
+  height: 42px;
+  padding-inline: 18px;
+  border-radius: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-green {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-yellow {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.status-orange {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.status-red {
+  background: #fee2e2;
+  color: #991b1b;
+}

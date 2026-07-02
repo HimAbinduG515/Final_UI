@@ -1,0 +1,113 @@
+<app-breadc [crumbs]="[
+  { label: 'Sp Records', url: '/sp-page' }, 
+  { label: 'SP Details' }
+]"></app-breadc>
+
+
+<div class="justify-between mb-3 flex justify-between">
+  <div page-title>
+    <h1 class="page-title text-2xl font-bold mt-5 mb-1">SP Details</h1>
+    <p class="page-subtitle">
+      Comprehensive information for Service Provider #{{ spId }}
+    </p>
+  </div>
+
+
+  <div page-actions>
+    <button z-button zType="default" class="cursor-pointer bg-blue-500 text-white p-5 hover:bg-blue-400"
+      (click)="goBack()">← Back</button>
+  </div>
+</div>
+
+@if (loading) {
+<app-loader message="Loading SP Details..."></app-loader>
+}
+
+@if (errorMessage) {
+<app-error-box [message]="errorMessage"></app-error-box>
+}
+
+
+
+@if (spData && !notFound) {
+<div class="flex justify-center mt-6">
+
+  <div class="bg-white rounded-3xl shadow-lg border border-slate-100  w-full max-w-3xl">
+
+    <div class="grid md:grid-cols-[300px_1fr]">
+
+      <div class="rounded-md bg-blue-50 p-8 flex flex-col items-center justify-center">
+
+        <div class=" flex items-center justify-center">
+          <span><img src="user.png" alt="User Icon" class="w-28 h-28"></span>
+        </div>
+
+        <h2 class="text-4xl font-bold text-blue-600 mt-6">
+          #{{ spId }}
+        </h2>
+
+        <p class="text-slate-500 mt-2">
+          Service Provider
+        </p>
+
+      </div>
+
+
+      <div class="p-8">
+
+        <div class="gap-5">
+
+          <div class="flex justify-between items-center  pb-4">
+            <div>
+              <p class="text-sm text-slate-500">SP ID</p>
+
+            </div>
+
+            <span class="px-4 py-2 rounded-xl   font-semibold">
+              {{ spData.id }}
+            </span>
+          </div>
+
+          <div class="flex justify-between items-center  pb-4">
+            <div>
+              <p class="text-sm text-slate-500">SP Name</p>
+
+            </div>
+
+            <span class="px-4 py-2 rounded-xl   font-semibold">
+              {{ spData.sp_name }}
+            </span>
+          </div>
+
+          <div class="flex justify-between items-center pb-4">
+            <div>
+              <p class="text-sm text-slate-500">District</p>
+
+            </div>
+
+            <span class="px-4 py-2 rounded-xl   font-semibold">
+              {{ spData.district_name }}
+            </span>
+          </div>
+
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="text-sm text-slate-500">Coordinates</p>
+
+            </div>
+
+            <span class="px-4 py-2 rounded-xl   font-semibold break-all max-w-[300px]">
+              {{ spData.sp_coordinates }}
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+}

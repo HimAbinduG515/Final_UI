@@ -1,0 +1,22 @@
+<header class="flex items-center justify-between w-full border-b border-gray-100 bg-blue-50 p-2 mb-2 shadow-md">
+  <div class="flex-1 max-w-lg relative group ml-25">
+    <ng-icon name="lucideSearch" class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5"></ng-icon>
+    <input type="text" placeholder="Search Batches..."
+      class="w-full bg-gray-100 text-gray-900 rounded-full py-1.5 pl-11 pr-14 outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-md">
+  </div>
+
+  <div class="flex items-center gap-4 mr-5">
+    <!-- <span class="qi"><ng-icon name="lucideBadgeQuestionMark" class="text-gray-500"></ng-icon></span> -->
+    <button class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm ml-2">
+      <img src="profile.avif" alt="User Profile" class="w-full h-full object-cover">
+      
+    </button>
+    <div class="flex flex-col">
+<p>{{ user?.name }}</p>
+<p>{{ user?.email }}</p>
+<!-- <p>{{ user?.role}}</p>
+<p>{{ user?.id  }}</p> -->
+</div>
+  </div>
+
+</header>
